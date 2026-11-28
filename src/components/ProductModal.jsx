@@ -147,7 +147,7 @@ export default function ProductModal({ product, onClose }) {
     if (!listo || !varianteSel) return;
     addItem(
       {
-        variantId: varianteSel.id,
+        variantId: varianteSel.variant_id,
         productSlug: product.slug,
         productName: product.name,
         image: imagenes[0] ?? null,
