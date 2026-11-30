@@ -26,9 +26,7 @@ function App() {
             <Route path="/marca" element={<MarcaPage />} />
             <Route path="/contacto" element={<ContactoPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/pago/exito" element={<PagoResultado estado="exito" />} />
-            <Route path="/pago/pendiente" element={<PagoResultado estado="pendiente" />} />
-            <Route path="/pago/error" element={<PagoResultado estado="error" />} />
+            <Route path="/pago/resultado/:order" element={<PagoResultado />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
