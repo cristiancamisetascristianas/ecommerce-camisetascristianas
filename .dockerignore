@@ -1,0 +1,30 @@
+# Que NUNCA entren a la imagen ni al contexto de build:
+
+# Secretos y credenciales locales
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencias y salida de build (se regeneran dentro del contenedor; el
+# node_modules de Windows traería binarios que no corren en Alpine)
+node_modules
+dist
+dist-ssr
+
+# Control de versiones, editor y logs
+.git
+.gitignore
+.vscode
+.idea
+*.log
+
+# Backend y docs: no hacen falta para compilar el front
+supabase
+migration.sql
+BASE-DE-DATOS.md
+README.md
+
+# Docker
+Dockerfile
+.dockerignore

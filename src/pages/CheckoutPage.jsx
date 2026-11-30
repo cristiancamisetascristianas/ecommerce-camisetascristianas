@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { cop } from "../data/site";
-import { supabase } from "../lib/supabase";
+import { crearPedido } from "../lib/api";
 import { useCart } from "../context/CartContext";
 
 const CAMPOS_VACIOS = {
@@ -15,7 +15,6 @@ const CAMPOS_VACIOS = {
 
 export default function CheckoutPage() {
   const { items, total, clear } = useCart();
-  const navigate = useNavigate();
 
   const [customer, setCustomer] = useState(CAMPOS_VACIOS);
   const [notes, setNotes] = useState("");
@@ -33,26 +32,19 @@ export default function CheckoutPage() {
     setEnviando(true);
 
     try {
-      const { data, error: fnError } = await supabase.functions.invoke(
-        "create-order",
-        {
-          body: {
-            items: items.map((i) => ({
-              variantId: i.variantId,
-              quantity: i.quantity,
-            })),
-            customer,
-            notes,
-          },
-        }
-      );
+      const data = await crearPedido({
+        items: items.map((i) => ({
+          variantId: i.variantId,
+          quantity: i.quantity,
+        })),
+        customer,
+        notes,
+      });
 
-      if (fnError) throw fnError;
-      if (data?.error) throw new Error(data.error);
-      if (!data?.initPoint) throw new Error("No se recibió el enlace de pago.");
+      if (!data?.checkoutUrl) throw new Error("No se recibió el enlace de pago.");
 
       clear();
-      window.location.href = data.initPoint;
+      window.location.href = data.checkoutUrl;
     } catch (err) {
       console.error("[checkout]", err);
       setError(
@@ -171,7 +163,7 @@ export default function CheckoutPage() {
             className="btn btn--solid btn--block"
             disabled={enviando}
           >
-            {enviando ? "Redirigiendo a Mercado Pago…" : "Pagar con Mercado Pago"}
+            {enviando ? "Redirigiendo a Wompi…" : "Pagar con Wompi"}
           </button>
         </form>
 
