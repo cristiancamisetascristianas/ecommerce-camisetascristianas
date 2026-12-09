@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cop, waLink } from "../data/site";
 import { supabase } from "../lib/supabase";
 import { useCart } from "../context/CartContext";
+import { PAGOS_ACTIVOS } from "../lib/features";
 
 // Los gramajes se guardan como número, y NULL cuando la prenda no lo distingue
 // (busos y cami busos, pendientes de definir). Se necesita una clave estable.
@@ -308,11 +309,11 @@ export default function ProductModal({ product, onClose }) {
             {!listo && !cargando && (
               <p className="modal__nota modal__nota--buy">
                 Elige {colores.length > 0 && !colorSel ? "color y " : ""}talla para
-                agregar al carrito.
+                {PAGOS_ACTIVOS ? "agregar al carrito." : "pedir por WhatsApp."}
               </p>
             )}
 
-            {listo && (
+            {PAGOS_ACTIVOS && listo && (
               <div className="qty-row">
                 <span>Cantidad</span>
                 <div className="qty-control">
@@ -335,14 +336,16 @@ export default function ProductModal({ product, onClose }) {
               </div>
             )}
 
-            <button
-              type="button"
-              className="btn btn--solid btn--block"
-              disabled={!listo || !varianteSel}
-              onClick={handleAgregarCarrito}
-            >
-              Agregar al carrito
-            </button>
+            {PAGOS_ACTIVOS && (
+              <button
+                type="button"
+                className="btn btn--solid btn--block"
+                disabled={!listo || !varianteSel}
+                onClick={handleAgregarCarrito}
+              >
+                Agregar al carrito
+              </button>
+            )}
 
             <a
               href={waLink(mensaje)}

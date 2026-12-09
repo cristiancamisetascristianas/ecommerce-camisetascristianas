@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { BRAND } from "../data/site";
 import { useCart } from "../context/CartContext";
+import { PAGOS_ACTIVOS } from "../lib/features";
 
 const LINKS = [
   { to: "/catalogo", label: "Catálogo" },
@@ -63,6 +64,7 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {PAGOS_ACTIVOS && (
         <button
           className="nav__cart"
           aria-label={`Ver carrito${count > 0 ? ` (${count} productos)` : ""}`}
@@ -75,6 +77,7 @@ export default function Navbar() {
           </svg>
           {count > 0 && <span className="nav__cart-badge">{count}</span>}
         </button>
+        )}
 
         <button
           className={`nav__toggle ${open ? "is-open" : ""}`}
