@@ -12,6 +12,7 @@ import MarcaPage from "./pages/MarcaPage";
 import ContactoPage from "./pages/ContactoPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import PagoResultado from "./pages/PagoResultado";
+import { PAGOS_ACTIVOS } from "./lib/features";
 
 function App() {
   return (
@@ -25,14 +26,14 @@ function App() {
             <Route path="/catalogo" element={<CatalogoPage />} />
             <Route path="/marca" element={<MarcaPage />} />
             <Route path="/contacto" element={<ContactoPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
+            {PAGOS_ACTIVOS && <Route path="/checkout" element={<CheckoutPage />} />}
             <Route path="/pago/resultado/:order" element={<PagoResultado />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />
         <WhatsAppButton />
-        <CartDrawer />
+        {PAGOS_ACTIVOS && <CartDrawer />}
       </CartProvider>
     </ProductsProvider>
   );

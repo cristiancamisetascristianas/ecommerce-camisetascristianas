@@ -15,6 +15,7 @@ WORKDIR /app
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
 ARG VITE_API_URL
+ARG VITE_PAGOS_ACTIVOS=false
 ARG VITE_APP_VERSION=1.0.0
 
 # Vite las lee de process.env al compilar. Solo viven en esta etapa: la
@@ -22,6 +23,7 @@ ARG VITE_APP_VERSION=1.0.0
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL \
     VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY \
     VITE_API_URL=$VITE_API_URL \
+    VITE_PAGOS_ACTIVOS=$VITE_PAGOS_ACTIVOS \
     VITE_APP_VERSION=$VITE_APP_VERSION
 
 # Primero solo las dependencias: mientras package*.json no cambie, Docker
@@ -32,8 +34,12 @@ RUN npm ci
 COPY . .
 
 # Falla el build (en vez de publicar un sitio en blanco) si falta algo.
-RUN test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_ANON_KEY" && test -n "$VITE_API_URL" \
-    || (echo "ERROR: faltan VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY y/o VITE_API_URL como Build-time Arguments" && exit 1)
+RUN test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_ANON_KEY" \
+    || (echo "ERROR: faltan VITE_SUPABASE_URL y/o VITE_SUPABASE_ANON_KEY como Build-time Arguments" && exit 1)
+# La API solo hace falta si los pagos en línea están activos.
+RUN if [ "$VITE_PAGOS_ACTIVOS" = "true" ] && [ -z "$VITE_API_URL" ]; then \
+      echo "ERROR: VITE_PAGOS_ACTIVOS=true requiere VITE_API_URL como Build-time Argument"; exit 1; \
+    fi
 
 RUN npm run build
 
